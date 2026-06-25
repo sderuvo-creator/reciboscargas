@@ -1,0 +1,699 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#F5F5F3;color:#1A1A1A;font-size:14px;line-height:1.5}
+.shell{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:#1A1A1A;color:#fff;padding:0 28px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-icon{width:32px;height:32px;background:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:18px;height:18px}
+.logo-name{font-size:16px;font-weight:700;letter-spacing:-.03em}
+.logo-tag{font-size:11px;color:#888;letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
+.ev-pill{display:flex;align-items:center;gap:8px;background:#2A2A2A;border:1px solid #333;border-radius:999px;padding:5px 14px;font-size:12px;color:#ccc;margin-left:auto}
+.ev-pill strong{color:#fff}
+.step-rail{background:#fff;border-bottom:1px solid #E5E5E5;padding:0 28px;display:flex;overflow-x:auto;flex-shrink:0}
+.step-btn{display:flex;align-items:center;gap:10px;padding:14px 20px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:#999;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.step-btn:hover:not(.active){color:#1A1A1A}
+.step-btn.active{color:#1A1A1A;border-bottom-color:#1A1A1A}
+.step-btn.done{color:#555}
+.step-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#F0F0F0;color:#999;flex-shrink:0;transition:background .15s,color .15s}
+.step-btn.active .step-dot,.step-btn.done .step-dot{background:#1A1A1A;color:#fff}
+.main{flex:1;padding:28px;max-width:1020px;width:100%;margin:0 auto}
+.card{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:24px 28px;margin-bottom:16px}
+.card-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:18px}
+.field{margin-top:16px}.field:first-child{margin-top:0}
+.field label{display:block;font-size:12px;font-weight:600;color:#555;margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px 13px;font-size:14px;font-family:'Inter',sans-serif;border:1.5px solid #E0E0E0;border-radius:8px;background:#fff;color:#1A1A1A;outline:none;transition:border-color .15s}
+.field input:focus,.field select:focus{border-color:#1A1A1A;box-shadow:0 0 0 3px rgba(26,26,26,.07)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;border-radius:8px;border:1.5px solid #1A1A1A;background:#1A1A1A;color:#fff;cursor:pointer;transition:opacity .15s,transform .1s;white-space:nowrap}
+.btn:hover{opacity:.88}.btn:active{transform:scale(.98)}
+.btn-ghost{background:#fff;color:#1A1A1A;border-color:#D5D5D5}.btn-ghost:hover{background:#F5F5F3;opacity:1}
+.btn-lg{padding:13px 28px;font-size:14px}.btn-sm{padding:7px 14px;font-size:12px}
+.btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.metric{background:#F8F8F7;border-radius:10px;padding:16px;border:1px solid #EBEBEA}
+.metric .lbl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;margin-bottom:6px}
+.metric .val{font-size:20px;font-weight:600;color:#1A1A1A}
+.metric .val.green{color:#1A7340}.metric .val.red{color:#C0392B}
+.alert{padding:12px 16px;border-radius:8px;font-size:13px;display:flex;align-items:flex-start;gap:10px;line-height:1.5;margin-bottom:16px}
+.alert-info{background:#EBF4FF;color:#1A4A7A;border:1px solid #B8D6F5}
+.alert-success{background:#EDFAF2;color:#1A5C34;border:1px solid #A3DDB8}
+.alert-warn{background:#FFF8EB;color:#7A4A00;border:1px solid #F5D98A}
+.alert-error{background:#FEECEC;color:#7A1A1A;border:1px solid #F5ABAB}
+.ev-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ev-chip{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border:1.5px solid #E0E0E0;border-radius:10px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;text-align:left}
+.ev-chip:hover{border-color:#1A1A1A}
+.ev-chip.sel{border-color:#1A1A1A;background:#1A1A1A;color:#fff}
+.ev-chip .ev-name{font-size:13px;font-weight:600}
+.ev-chip .ev-meta{font-size:11px;color:#888;margin-top:2px}
+.ev-chip.sel .ev-meta{color:#aaa}
+.ev-dot{width:8px;height:8px;border-radius:50%;background:#ccc;margin-top:4px;flex-shrink:0}
+.ev-chip.sel .ev-dot{background:#fff}
+.upload-zone{border:2px dashed #D0D0D0;border-radius:12px;padding:40px 24px;text-align:center;cursor:pointer;background:#FAFAFA;transition:border-color .2s,background .2s;display:block}
+.upload-zone:hover,.upload-zone.drag{border-color:#1A1A1A;background:#F5F5F3}
+.upload-icon{font-size:36px;margin-bottom:12px;display:block}
+.emp-table{width:100%;border-collapse:collapse;font-size:13px}
+.emp-table th{text-align:left;padding:9px 12px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#888;border-bottom:1px solid #E5E5E5;background:#FAFAFA}
+.emp-table td{padding:9px 12px;border-bottom:1px solid #F0F0F0}
+.emp-table tr:last-child td{border-bottom:none}
+.emp-table tr:hover td{background:#FAFAFA}
+.neto-wrap{display:flex;align-items:baseline;gap:4px;margin:8px 0 16px}
+.neto-prefix{font-size:28px;font-weight:300;color:#888}
+.neto-inp{font-size:44px!important;font-weight:700!important;color:#1A7340!important;border:none!important;border-bottom:3px solid #1A7340!important;border-radius:0!important;padding:4px 6px 4px 0!important;background:transparent!important;width:260px!important;box-shadow:none!important;outline:none!important}
+.alic-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F0F0F0;font-size:14px}
+.alic-row:last-child{border-bottom:none}
+.alic-inp{width:72px;text-align:right;padding:7px 10px;font-size:14px;border:1.5px solid #E0E0E0;border-radius:8px;font-family:'Inter',sans-serif;outline:none}
+.pct{font-size:13px;color:#888;font-weight:500}
+.total-box{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#1A1A1A;border-radius:10px;margin-top:12px;color:#fff}
+.total-box .lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.total-box .val{font-size:24px;font-weight:700;color:#6EE09C}
+.recibo-wrap{font-family:Arial,sans-serif;font-size:11px;line-height:1.7;color:#111;border:1px solid #E0E0E0;border-radius:8px;padding:18px;background:#fff}
+.rh{text-align:center;margin-bottom:8px}
+.rh-show{font-size:13px;font-weight:bold}
+.r-shade{background:#D9D9D9;font-weight:bold;font-size:10px;padding:2px 4px;display:flex;justify-content:space-between}
+.r-row{display:flex;justify-content:space-between;font-size:11px;padding:1.5px 0;border-bottom:.5px solid #E0E0E0;min-height:16px}
+.r-total{display:flex;justify-content:space-between;font-weight:bold;font-size:11px;padding:2px 0}
+.r-grand{display:flex;justify-content:space-between;font-weight:bold;font-size:13px;border-top:2px solid #111;border-bottom:2px solid #111;padding:5px 0;margin:4px 0}
+@media(max-width:640px){.g2,.g3,.metrics{grid-template-columns:1fr}.main{padding:16px}.neto-inp{font-size:32px!important;width:200px!important}}
+</style>
+
+<div class="shell" id="app-shell">
+<div class="topbar">
+  <div class="logo-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>
+    </svg>
+  </div>
+  <div style="margin-left:10px">
+    <div class="logo-name">Recibos Cargas</div>
+    <div class="logo-tag">Gestión de liquidaciones</div>
+  </div>
+  <div class="ev-pill" id="ev-pill" style="display:none">
+    <span>📍</span><strong id="ev-pill-name"></strong>
+  </div>
+</div>
+
+<div class="step-rail">
+  <button class="step-btn active" onclick="goStep(0)"><span class="step-dot" id="sd0">1</span> Evento</button>
+  <button class="step-btn" onclick="goStep(1)"><span class="step-dot" id="sd1">2</span> Planilla</button>
+  <button class="step-btn" onclick="goStep(2)"><span class="step-dot" id="sd2">3</span> Empleados</button>
+  <button class="step-btn" onclick="goStep(3)"><span class="step-dot" id="sd3">4</span> Liquidación</button>
+  <button class="step-btn" onclick="goStep(4)"><span class="step-dot" id="sd4">5</span> Generar</button>
+</div>
+
+<div class="main">
+
+<!-- ══ PASO 1 ══ -->
+<div id="panel-0">
+  <div class="card">
+    <div class="card-title">Crear nuevo evento</div>
+    <div class="g2">
+      <div class="field"><label>Nombre del show *</label><input id="ev-show" placeholder="Ej: Coldplay — River Plate"></div>
+      <div class="field"><label>Productora / Empresa *</label><input id="ev-empresa" placeholder="Ej: DF Entertainment"></div>
+    </div>
+    <div class="field" style="max-width:220px"><label>Período de pago</label><input id="ev-periodo" placeholder="Ej: OCTUBRE"></div>
+    <div class="btn-row"><button class="btn btn-lg" onclick="crearEvento()">+ Crear evento</button></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Historial de eventos</div>
+    <div class="ev-chips" id="ev-chips"></div>
+    <p id="no-ev-msg" style="color:#888;font-size:13px;display:none">No hay eventos guardados.</p>
+    <div id="ev-sel-block" style="display:none">
+      <div class="alert alert-success" id="ev-sel-msg"></div>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn btn-lg" onclick="goStep(1)">Continuar →</button>
+        <button class="btn btn-ghost btn-sm" style="color:#C0392B;border-color:#E0A0A0" onclick="delEvento()">Eliminar evento</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PASO 2 ══ -->
+<div id="panel-1" style="display:none">
+  <div class="card">
+    <div class="card-title">Planilla de carga masiva</div>
+    <div class="alert alert-info">Descargá el Excel, completá los datos en cada columna y subilo en el paso siguiente. Las columnas están separadas y listas para copiar y pegar.</div>
+    <div style="background:#F8F8F7;border:1px solid #EBEBEA;border-radius:10px;overflow:hidden;margin-bottom:20px;font-size:12px">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr 1fr 0.9fr 0.7fr">
+        <div style="background:#1A1A1A;color:#fff;padding:9px 12px;font-weight:700;font-size:11px;letter-spacing:.05em">CONTRATISTA</div>
+        <div style="background:#1A1A1A;color:#fff;padding:9px 12px;font-weight:700;font-size:11px;letter-spacing:.05em">NOMBRE Y APELLIDO</div>
+        <div style="background:#1A1A1A;color:#fff;padding:9px 12px;font-weight:700;font-size:11px;letter-spacing:.05em">CUIL</div>
+        <div style="background:#1A1A1A;color:#fff;padding:9px 12px;font-weight:700;font-size:11px;letter-spacing:.05em">FECHA</div>
+        <div style="background:#1A1A1A;color:#fff;padding:9px 12px;font-weight:700;font-size:11px;letter-spacing:.05em">DÍAS</div>
+        <div style="padding:8px 12px;color:#777;border-top:1px solid #E5E5E5">Ej: Prod. ABC</div>
+        <div style="padding:8px 12px;color:#777;border-top:1px solid #E5E5E5">Ej: García Juan</div>
+        <div style="padding:8px 12px;color:#777;border-top:1px solid #E5E5E5">Ej: 20123456789</div>
+        <div style="padding:8px 12px;color:#777;border-top:1px solid #E5E5E5">Ej: 14/10/2025</div>
+        <div style="padding:8px 12px;color:#777;border-top:1px solid #E5E5E5">1 ó 2</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-lg" onclick="descargarExcel()">⬇ Descargar planilla (.xlsx)</button>
+      <button class="btn btn-ghost btn-lg" onclick="goStep(2)">Ya la tengo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PASO 3 ══ -->
+<div id="panel-2" style="display:none">
+  <div class="card">
+    <div class="card-title">Cargar planilla</div>
+    <label class="upload-zone" id="upload-zone"
+      ondragover="event.preventDefault();this.classList.add('drag')"
+      ondragleave="this.classList.remove('drag')"
+      ondrop="event.preventDefault();this.classList.remove('drag');handleDrop(event)">
+      <input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleFileInput(event)">
+      <span class="upload-icon">📤</span>
+      <div style="font-size:15px;font-weight:600;margin-bottom:6px">Arrastrá o hacé clic para subir</div>
+      <div style="font-size:12px;color:#888">Acepta .xlsx, .xls y .csv</div>
+    </label>
+    <div id="upload-msg" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Agregar empleado manualmente</div>
+    <div class="g3">
+      <div class="field"><label>Contratista</label><input id="m-cont" placeholder="Nombre contratista"></div>
+      <div class="field"><label>Nombre y apellido *</label><input id="m-n" placeholder="Apellido Nombre"></div>
+      <div class="field"><label>CUIL *</label><input id="m-cuil" placeholder="20123456789"></div>
+      <div class="field"><label>Fecha</label><input id="m-fecha" type="date"></div>
+      <div class="field"><label>Días trabajados</label>
+        <select id="m-dias"><option value="1">1 turno</option><option value="2" selected>2 turnos</option></select>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn" onclick="addManual()">+ Agregar</button></div>
+  </div>
+
+  <div class="card" id="emp-list-card" style="display:none">
+    <div class="card-title" id="emp-count-title"></div>
+    <div style="overflow-x:auto">
+      <table class="emp-table">
+        <thead><tr><th>#</th><th>Contratista</th><th>Nombre</th><th>CUIL</th><th>Fecha</th><th>Días</th><th></th></tr></thead>
+        <tbody id="emp-tbody"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-lg" onclick="goStep(3)">Continuar →</button>
+      <button class="btn btn-ghost btn-sm" style="color:#C0392B" onclick="limpiarEmpleados()">Borrar todos</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PASO 4 ══ -->
+<div id="panel-3" style="display:none">
+  <div class="g2" style="align-items:start">
+    <div>
+      <div class="card">
+        <div class="card-title">Sueldo neto objetivo por turno</div>
+        <div class="neto-wrap">
+          <span class="neto-prefix">$</span>
+          <input class="neto-inp" type="number" id="neto-inp" value="35000" step="500" oninput="recalc()">
+        </div>
+        <p style="font-size:12px;color:#888">La plataforma calcula el bruto para llegar exactamente a este neto.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Cargas sociales</div>
+        <div class="alic-row"><span>Jubilación</span><div style="display:flex;align-items:center;gap:8px"><input class="alic-inp" type="number" id="p-jub" value="11" step="0.1" oninput="recalc()"><span class="pct">%</span></div></div>
+        <div class="alic-row"><span>Ley 19032</span><div style="display:flex;align-items:center;gap:8px"><input class="alic-inp" type="number" id="p-ley" value="3" step="0.1" oninput="recalc()"><span class="pct">%</span></div></div>
+        <div class="alic-row"><span>Obra Social</span><div style="display:flex;align-items:center;gap:8px"><input class="alic-inp" type="number" id="p-os" value="3" step="0.1" oninput="recalc()"><span class="pct">%</span></div></div>
+        <div class="alic-row"><span>Aporte Mutual</span><div style="display:flex;align-items:center;gap:8px"><input class="alic-inp" type="number" id="p-mutual" value="1" step="0.1" oninput="recalc()"><span class="pct">%</span></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title">Resultado del cálculo</div>
+        <div class="metrics" style="grid-template-columns:1fr 1fr">
+          <div class="metric"><div class="lbl">Rem. diaria (bruto)</div><div class="val" id="r-remdia">—</div></div>
+          <div class="metric"><div class="lbl">Sub total</div><div class="val" id="r-sub">—</div></div>
+          <div class="metric"><div class="lbl">Deducciones</div><div class="val red" id="r-ded">—</div></div>
+          <div class="metric"><div class="lbl">Conceptos NR</div><div class="val" id="r-nr">—</div></div>
+        </div>
+        <div style="font-size:11px;color:#888;line-height:1.8;margin-bottom:12px" id="r-detail"></div>
+        <div class="total-box"><span class="lbl">Total a cobrar (1 turno)</span><span class="val" id="r-neto">—</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Vista previa del recibo</div>
+        <div id="recibo-prev"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-lg" onclick="goStep(4)">Ir a generar →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PASO 5 ══ -->
+<div id="panel-4" style="display:none">
+  <div class="card">
+    <div class="card-title">Resumen de liquidación</div>
+    <div class="metrics" id="resumen-metrics"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Personal a liquidar</div>
+    <div id="gen-warn" class="alert alert-warn" style="display:none">No hay empleados. Volvé al paso 3.</div>
+    <div style="overflow-x:auto">
+      <table class="emp-table">
+        <thead><tr><th>#</th><th>Contratista</th><th>Nombre</th><th>CUIL</th><th>Fecha</th><th>Días</th><th>Neto</th></tr></thead>
+        <tbody id="gen-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Generar documentos</div>
+    <div class="btn-row">
+      <button class="btn btn-lg" onclick="imprimir(false)">🖨️ Imprimir recibos</button>
+      <button class="btn btn-ghost btn-lg" onclick="imprimir(true)">📄 Recibos en blanco</button>
+    </div>
+    <p style="font-size:12px;color:#888;margin-top:10px">Al imprimir, los empleados cargados se borran automáticamente. Los eventos quedan guardados.</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const VAC=0.04155251141552511, RED=0.04;
+const EV_KEY='rc_eventos_v4';
+let eventos=[], eventoSel=null, empleados=[], remDia=0, calcCache=null;
+
+function loadEv(){try{eventos=JSON.parse(localStorage.getItem(EV_KEY)||'[]');}catch{eventos=[];}}
+function saveEv(){try{localStorage.setItem(EV_KEY,JSON.stringify(eventos));}catch{}}
+
+function solveRemDia(neto,pJ=11,pL=3,pO=3,pM=1){
+  const dedRate=(pJ+pL+pO+pM)/100, sacF=1+1/12;
+  return (neto-RED)/(sacF*(1-dedRate)+VAC*sacF);
+}
+function calcular(rd,dias,pJ=11,pL=3,pO=3,pM=1){
+  const s=rd*dias, sac=s/12, sub=s+sac;
+  const jub=sub*pJ/100, ley=sub*pL/100, os=sub*pO/100, mutual=sub*pM/100, ded=jub+ley+os+mutual;
+  const vac=s*VAC, sacvac=vac/12, nr=vac+sacvac+RED, neto=sub-ded+nr;
+  return{sueldo:s,sac,sub,jub,ley,os,mutual,ded,vac,sacvac,nr,neto,remDia:rd,dias};
+}
+function fmt(n){const s=Math.abs(n).toFixed(2).split('.');return'$'+s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s[1];}
+function gN(id,d=0){return parseFloat(document.getElementById(id)?.value)||d;}
+
+function goStep(n){
+  for(let i=0;i<5;i++){
+    document.getElementById('panel-'+i).style.display=i===n?'block':'none';
+    const b=document.querySelectorAll('.step-btn')[i];
+    b.className='step-btn'+(i===n?' active':i<n?' done':'');
+    document.getElementById('sd'+i).textContent=i<n?'✓':(i+1);
+  }
+  if(n===3)recalc();
+  if(n===4)renderGen();
+}
+
+/* EVENTOS */
+function crearEvento(){
+  const show=document.getElementById('ev-show').value.trim();
+  const empresa=document.getElementById('ev-empresa').value.trim();
+  const periodo=document.getElementById('ev-periodo').value.trim();
+  if(!show||!empresa){alert('Completá nombre del show y productora.');return;}
+  const ev={id:Date.now(),show,empresa,periodo};
+  eventos.unshift(ev); saveEv(); renderEventos(); selEvento(ev.id);
+  ['ev-show','ev-empresa','ev-periodo'].forEach(id=>document.getElementById(id).value='');
+}
+function selEvento(id){
+  eventoSel=eventos.find(e=>e.id===id);
+  renderEventos();
+  if(!eventoSel)return;
+  document.getElementById('ev-sel-block').style.display='block';
+  document.getElementById('ev-sel-msg').innerHTML=`✓ <strong>${eventoSel.show}</strong> — ${eventoSel.empresa}${eventoSel.periodo?' · '+eventoSel.periodo:''}`;
+  document.getElementById('ev-pill').style.display='flex';
+  document.getElementById('ev-pill-name').textContent=eventoSel.show;
+}
+function delEvento(){
+  if(!eventoSel||!confirm('¿Eliminar este evento?'))return;
+  eventos=eventos.filter(e=>e.id!==eventoSel.id); saveEv();
+  eventoSel=null;
+  document.getElementById('ev-sel-block').style.display='none';
+  document.getElementById('ev-pill').style.display='none';
+  renderEventos();
+}
+function renderEventos(){
+  const chips=document.getElementById('ev-chips');
+  document.getElementById('no-ev-msg').style.display=eventos.length?'none':'block';
+  chips.innerHTML=eventos.map(ev=>`
+    <button class="ev-chip${eventoSel?.id===ev.id?' sel':''}" onclick="selEvento(${ev.id})">
+      <div class="ev-dot"></div>
+      <div><div class="ev-name">${ev.show}</div><div class="ev-meta">${ev.empresa}${ev.periodo?' · '+ev.periodo:''}</div></div>
+    </button>`).join('');
+}
+
+/* DESCARGA EXCEL — usa SheetJS para generar un .xlsx real con columnas separadas */
+function descargarExcel(){
+  const wb = XLSX.utils.book_new();
+  // Header row
+  const headerRow = ['CONTRATISTA','NOMBRE Y APELLIDO','CUIL','FECHA','DÍAS TRABAJADOS'];
+  // Hint row
+  const hintRow = ['Nombre contratista','Apellido Nombre','20123456789','14/10/2025','2'];
+  // 200 empty data rows
+  const dataRows = Array.from({length:200}, ()=>['','','','','']);
+
+  const wsData = [headerRow, hintRow, ...dataRows];
+  const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+  // Column widths
+  ws['!cols'] = [{wch:24},{wch:34},{wch:20},{wch:16},{wch:18}];
+
+  // Freeze first row
+  ws['!freeze'] = {xSplit:0, ySplit:1};
+
+  XLSX.utils.book_append_sheet(wb, ws, 'Carga Masiva');
+  XLSX.writeFile(wb, 'Planilla_Carga_Masiva.xlsx');
+}
+
+/* FILE HANDLING */
+function handleDrop(e){const f=e.dataTransfer.files[0];if(f)processFile(f);}
+function handleFileInput(e){const f=e.target.files[0];if(f)processFile(f);}
+
+function processFile(file){
+  const msgEl=document.getElementById('upload-msg');
+  msgEl.innerHTML='<div class="alert alert-info">⏳ Procesando archivo...</div>';
+  const ext=file.name.split('.').pop().toLowerCase();
+
+  const reader=new FileReader();
+
+  if(ext==='xlsx'||ext==='xls'){
+    reader.onload=e=>{
+      try{
+        const wb=XLSX.read(e.target.result,{type:'array', cellDates:true, raw:false});
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        // Use sheet_to_json with header:1 to get raw arrays, skip empty
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1, defval:'', raw:false});
+        finishParse(parseRows(rows), file.name);
+      }catch(err){
+        msgEl.innerHTML=`<div class="alert alert-error">Error al leer el archivo: ${err.message}</div>`;
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  } else if(ext==='csv'){
+    reader.onload=e=>{
+      try{
+        // Also parse CSV via SheetJS for consistency
+        const wb=XLSX.read(e.target.result,{type:'string', raw:false});
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1, defval:'', raw:false});
+        finishParse(parseRows(rows), file.name);
+      }catch(err){
+        msgEl.innerHTML=`<div class="alert alert-error">Error al leer el CSV: ${err.message}</div>`;
+      }
+    };
+    reader.readAsText(file,'UTF-8');
+  } else {
+    msgEl.innerHTML='<div class="alert alert-error">Formato no válido. Usá .xlsx o .csv</div>';
+  }
+}
+
+function parseRows(rows){
+  const emps=[];
+  let headerSkipped=false;
+
+  for(let i=0;i<rows.length;i++){
+    const raw=rows[i];
+    if(!raw||!raw.length)continue;
+
+    // Stringify each cell
+    const cols=raw.map(c=>{
+      if(c===null||c===undefined)return'';
+      return String(c).trim();
+    });
+
+    const c0=cols[0]?.toUpperCase()||'';
+
+    // Skip header rows (first row with CONTRATISTA or similar)
+    if(!headerSkipped && (c0==='CONTRATISTA'||c0.includes('CONTRAT'))){
+      headerSkipped=true; continue;
+    }
+    // Skip hint/example rows
+    if(c0==='NOMBRE CONTRATISTA'||cols[1]?.toUpperCase()==='APELLIDO NOMBRE')continue;
+
+    const nombre=(cols[1]||'').trim();
+    if(!nombre)continue;
+
+    // CUIL: strip everything non-numeric
+    const cuil=(cols[2]||'').replace(/\D/g,'');
+    if(cuil.length<7)continue;
+
+    // FECHA: handle various formats
+    let fecha=(cols[3]||'').trim();
+    // If it looks like a date object string (from cellDates:true)
+    if(/^\d{4}-\d{2}-\d{2}/.test(fecha)){
+      const p=fecha.substring(0,10).split('-');
+      fecha=`${p[2]}/${p[1]}/${p[0]}`;
+    }
+    // If it's a number (Excel date serial)
+    if(/^\d{5}$/.test(fecha)){
+      const d=new Date(Math.round((parseInt(fecha)-25569)*86400*1000));
+      fecha=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+    }
+
+    const diasRaw=(cols[4]||'2').trim();
+    const dias=parseInt(diasRaw)||2;
+
+    emps.push({cont:cols[0]||'', n:nombre, cuil, fecha, dias});
+  }
+  return emps;
+}
+
+function finishParse(emps, fname){
+  const msgEl=document.getElementById('upload-msg');
+  if(!emps.length){
+    msgEl.innerHTML=`<div class="alert alert-error">
+      ⚠️ No se encontraron empleados en el archivo.<br>
+      <strong>Tip:</strong> Asegurate de que los datos empiecen desde la fila 2 (debajo del encabezado) y que CUIL tenga al menos 7 dígitos.
+    </div>`;
+    return;
+  }
+  const existing=new Set(empleados.map(e=>e.cuil));
+  const nuevos=emps.filter(e=>!existing.has(e.cuil));
+  empleados=[...empleados,...nuevos];
+  const dup=emps.length-nuevos.length;
+  msgEl.innerHTML=`<div class="alert alert-success">
+    ✓ <strong>${nuevos.length} empleados cargados</strong> desde ${fname}${dup>0?` (${dup} duplicados ignorados)`:''}
+  </div>`;
+  renderEmpleados();
+}
+
+function addManual(){
+  const cont=document.getElementById('m-cont').value.trim();
+  const n=document.getElementById('m-n').value.trim();
+  const cuil=document.getElementById('m-cuil').value.replace(/\D/g,'');
+  const fechaRaw=document.getElementById('m-fecha').value;
+  let fecha='';
+  if(fechaRaw){const p=fechaRaw.split('-');fecha=`${p[2]}/${p[1]}/${p[0]}`;}
+  const dias=parseInt(document.getElementById('m-dias').value)||2;
+  if(!n||cuil.length<7){alert('Completá nombre y CUIL.');return;}
+  if(empleados.find(e=>e.cuil===cuil)){alert('Ese CUIL ya está cargado.');return;}
+  empleados.push({cont,n,cuil,fecha,dias});
+  renderEmpleados();
+  document.getElementById('m-cont').value='';
+  document.getElementById('m-n').value='';
+  document.getElementById('m-cuil').value='';
+  document.getElementById('m-fecha').value='';
+}
+function removeEmp(cuil){empleados=empleados.filter(e=>e.cuil!==cuil);renderEmpleados();}
+function limpiarEmpleados(){if(confirm('¿Borrar todos?')){empleados=[];renderEmpleados();}}
+function renderEmpleados(){
+  const card=document.getElementById('emp-list-card');
+  if(!empleados.length){card.style.display='none';return;}
+  card.style.display='block';
+  document.getElementById('emp-count-title').textContent=empleados.length+' empleados cargados';
+  document.getElementById('emp-tbody').innerHTML=empleados.map((e,i)=>`
+    <tr>
+      <td style="color:#888">${i+1}</td>
+      <td><span style="background:#F0F0F0;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">${e.cont||'—'}</span></td>
+      <td style="font-weight:500">${e.n}</td>
+      <td style="font-family:monospace;font-size:12px;color:#666">${e.cuil}</td>
+      <td style="font-size:12px;color:#666">${e.fecha||'—'}</td>
+      <td style="text-align:center">${e.dias}</td>
+      <td><button class="btn btn-ghost btn-sm" style="color:#C0392B;padding:4px 8px" onclick="removeEmp('${e.cuil}')">✕</button></td>
+    </tr>`).join('');
+}
+
+/* CALC */
+function recalc(){
+  const neto=gN('neto-inp',35000);
+  const pJ=gN('p-jub',11),pL=gN('p-ley',3),pO=gN('p-os',3),pM=gN('p-mutual',1);
+  remDia=solveRemDia(neto,pJ,pL,pO,pM);
+  const c=calcular(remDia,1,pJ,pL,pO,pM);
+  calcCache={...c,pJ,pL,pO,pM};
+  document.getElementById('r-remdia').textContent=fmt(remDia);
+  document.getElementById('r-sub').textContent=fmt(c.sub);
+  document.getElementById('r-ded').textContent=fmt(c.ded);
+  document.getElementById('r-nr').textContent=fmt(c.nr);
+  document.getElementById('r-neto').textContent=fmt(c.neto);
+  document.getElementById('r-detail').innerHTML=
+    `Jub ${fmt(c.jub)} · Ley 19032 ${fmt(c.ley)} · OS ${fmt(c.os)} · Mutual ${fmt(c.mutual)}<br>Vac ${fmt(c.vac)} · SAC/VAC ${fmt(c.sacvac)}`;
+  renderReciboPrev();
+}
+
+function renderReciboPrev(){
+  if(!calcCache)return;
+  const ev=eventoSel||{show:'[NOMBRE DEL SHOW]',empresa:'[PRODUCTORA]',periodo:'PERÍODO'};
+  document.getElementById('recibo-prev').innerHTML=buildReciboHTML(
+    {n:'[Nombre Empleado]',cuil:'[CUIL]',cont:'[Contratista]',fecha:'[fecha]',dias:1},calcCache,ev,false);
+}
+
+function buildReciboHTML(emp,c,ev,blank){
+  const nombre=blank?'&nbsp;':emp.n||'';
+  const cuil=blank?'&nbsp;':emp.cuil||'';
+  const cont=blank?'':emp.cont||'';
+  const fecha=blank?'':emp.fecha||'';
+  return `<div class="recibo-wrap">
+<div class="rh"><div class="rh-show">${ev.show||''}</div><div>${ev.empresa||''}</div></div>
+<div class="r-row"><span>C.U.I.T: 30-71535139-7</span><span>${cont}</span></div>
+<div class="r-shade"><span>APELLIDO Y NOMBRE</span><span>CUIL</span><span>LEGAJO N°</span></div>
+<div class="r-row"><span>${nombre}</span><span>${cuil}</span><span></span></div>
+<div class="r-shade"><span>FECHA DE INGRESO</span><span>FECHA DE SALIDA</span><span>REMUNERACIÓN DIARIA</span></div>
+<div class="r-row"><span>${fecha}</span><span>${fecha}</span><span>${fmt(c.remDia)}</span></div>
+<div class="r-shade"><span>CATEGORÍA</span><span>PERÍODO DE PAGO</span><span>RECIBO N°</span></div>
+<div class="r-row"><span>Maestranza</span><span>${ev.periodo||''}</span><span></span></div>
+<div class="r-shade"><span>TAREA DESEMPEÑADA</span><span></span><span>CONTRATACIÓN</span></div>
+<div class="r-row"><span>Personal de carga</span><span></span><span>Contrato a Plazo Fijo</span></div>
+<div class="r-shade"><span>HABERES</span><span></span><span>IMPORTE</span></div>
+<div class="r-row"><span>Sueldo Básico</span><span>${c.dias}</span><span>${fmt(c.sueldo)}</span></div>
+<div class="r-row"><span>Adicional</span><span></span><span>$</span></div>
+<div class="r-row"><span>Sueldo Anual Complementario</span><span></span><span>${fmt(c.sac)}</span></div>
+<div class="r-total"><span>Sub total</span><span>${fmt(c.sub)}</span></div>
+<div class="r-shade"><span>DEDUCCIONES</span><span>%</span><span>IMPORTE</span></div>
+<div class="r-row"><span>Jubilación</span><span>11</span><span>${fmt(c.jub)}</span></div>
+<div class="r-row"><span>Ley 19032</span><span>3</span><span>${fmt(c.ley)}</span></div>
+<div class="r-row"><span>Obra Social</span><span>3</span><span>${fmt(c.os)}</span></div>
+<div class="r-row"><span>Aporte Mutual</span><span>1</span><span>${fmt(c.mutual)}</span></div>
+<div class="r-total"><span>Deducciones</span><span>${fmt(c.ded)}</span></div>
+<div class="r-shade"><span>CONCEPTOS NO REMUNERATIVOS</span><span></span><span>IMPORTES</span></div>
+<div style="height:4px"></div>
+<div class="r-row"><span>Vacaciones</span><span></span><span>${fmt(c.vac)}</span></div>
+<div class="r-row"><span>SAC/VAC</span><span></span><span>${fmt(c.sacvac)}</span></div>
+<div class="r-row"><span>Redondeo</span><span></span><span>$ ,04</span></div>
+<div class="r-total"><span>Total Conceptos no remunerativos</span><span>${fmt(c.nr)}</span></div>
+<div class="r-grand"><span>TOTAL A COBRAR</span><span>${fmt(c.neto)}</span></div>
+<div class="r-shade"><span>LUGAR Y FECHA DE PAGO</span><span></span><span>FORMA DE PAGO</span></div>
+<div class="r-row"><span></span><span></span><span>Efectivo</span></div>
+<div style="margin-top:8px;font-size:10px">
+  <div>Art. 12 ley 17250</div><div>Mes: ${ev.periodo||''} ${new Date().getFullYear()}</div>
+  <div style="display:flex;justify-content:space-between;margin-top:10px">
+    <div>INTERBANKING<br>Fecha Depósito:</div>
+    <div style="text-align:right">___________________<br><small>FIRMA DEL EMPLEADO</small></div>
+  </div>
+</div></div>`;
+}
+
+/* PASO 5 */
+function renderGen(){
+  recalc();
+  const ev=eventoSel||{show:'—',empresa:'—',periodo:'—'};
+  document.getElementById('resumen-metrics').innerHTML=`
+    <div class="metric"><div class="lbl">Show</div><div class="val" style="font-size:14px">${ev.show}</div></div>
+    <div class="metric"><div class="lbl">Productora</div><div class="val" style="font-size:14px">${ev.empresa}</div></div>
+    <div class="metric"><div class="lbl">Empleados</div><div class="val">${empleados.length}</div></div>
+    <div class="metric"><div class="lbl">Neto / turno</div><div class="val green">${fmt(gN('neto-inp',35000))}</div></div>`;
+  const tbody=document.getElementById('gen-tbody');
+  const warn=document.getElementById('gen-warn');
+  if(!empleados.length){warn.style.display='flex';tbody.innerHTML='';return;}
+  warn.style.display='none';
+  const{pJ,pL,pO,pM}=calcCache||{pJ:11,pL:3,pO:3,pM:1};
+  tbody.innerHTML=empleados.map((e,i)=>{
+    const c=calcular(remDia,e.dias||2,pJ,pL,pO,pM);
+    return`<tr>
+      <td style="color:#888">${i+1}</td>
+      <td><span style="background:#F0F0F0;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600">${e.cont||'—'}</span></td>
+      <td style="font-weight:500">${e.n}</td>
+      <td style="font-family:monospace;font-size:12px;color:#666">${e.cuil}</td>
+      <td style="font-size:12px;color:#666">${e.fecha||'—'}</td>
+      <td style="text-align:center">${e.dias||2}</td>
+      <td style="font-weight:600;color:#1A7340">${fmt(c.neto)}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* IMPRIMIR */
+function imprimir(blank){
+  recalc();
+  const ev=eventoSel||{show:'',empresa:'',periodo:''};
+  const{pJ,pL,pO,pM}=calcCache||{pJ:11,pL:3,pO:3,pM:1};
+  let lista=[];
+  if(blank){
+    const c=calcular(remDia,1,pJ,pL,pO,pM);
+    for(let i=0;i<10;i++) lista.push({emp:{n:'',cuil:'',cont:'',fecha:'',dias:1},c,blank:true});
+  } else {
+    if(!empleados.length){alert('Cargá empleados primero.');return;}
+    lista=empleados.map(e=>({emp:e,c:calcular(remDia,e.dias||2,pJ,pL,pO,pM),blank:false}));
+  }
+
+  let html=`<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:10pt;color:#000;background:#fff}
+.page{page-break-after:always;padding:12mm 15mm}
+.page:last-child{page-break-after:avoid}
+.rh{text-align:center;font-weight:bold;font-size:13pt;margin-bottom:10px;line-height:1.5}
+.rs{display:flex;justify-content:space-between;background:#D9D9D9;font-weight:bold;font-size:9pt;padding:2px 4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rr{display:flex;justify-content:space-between;font-size:10pt;padding:3px 0;border-bottom:.5px solid #ddd;min-height:18px}
+.rtot{display:flex;justify-content:space-between;font-weight:bold;font-size:10pt;padding:3px 0}
+.rgrand{display:flex;justify-content:space-between;font-weight:bold;font-size:13pt;border-top:2px solid #000;border-bottom:2px solid #000;padding:6px 0;margin:4px 0}
+@media print{@page{margin:0}body{margin:0}}
+</style></head><body>`;
+
+  lista.forEach(({emp,c,blank})=>{
+    const nombre=blank?'':emp.n||'';
+    const cuil=blank?'':emp.cuil||'';
+    const cont=blank?'':emp.cont||'';
+    const fecha=blank?'':emp.fecha||'';
+    html+=`<div class="page">
+<div class="rh">${ev.show||''}<br><span style="font-weight:normal;font-size:11pt">${ev.empresa||''}</span></div>
+<div class="rr"><span>C.U.I.T: 30-71535139-7</span><span>${cont}</span></div>
+<div class="rs"><span>APELLIDO Y NOMBRE</span><span>CUIL</span><span>LEGAJO N°</span></div>
+<div class="rr" style="min-height:20px"><span>${nombre}</span><span>${cuil}</span><span></span></div>
+<div class="rs"><span>FECHA DE INGRESO</span><span>FECHA DE SALIDA</span><span>REMUNERACIÓN DIARIA</span></div>
+<div class="rr"><span>${fecha}</span><span>${fecha}</span><span>${fmt(c.remDia)}</span></div>
+<div class="rs"><span>CATEGORÍA</span><span>PERÍODO DE PAGO</span><span>RECIBO N°</span></div>
+<div class="rr"><span>Maestranza</span><span>${ev.periodo||''}</span><span></span></div>
+<div class="rs"><span>TAREA DESEMPEÑADA</span><span></span><span>CONTRATACIÓN</span></div>
+<div class="rr"><span>Personal de carga</span><span></span><span>Contrato a Plazo Fijo</span></div>
+<div class="rs"><span>HABERES</span><span></span><span>IMPORTE</span></div>
+<div class="rr"><span>Sueldo Básico</span><span>${c.dias}</span><span>${fmt(c.sueldo)}</span></div>
+<div class="rr"><span>Adicional</span><span></span><span>$</span></div>
+<div class="rr"><span>Sueldo Anual Complementario</span><span></span><span>${fmt(c.sac)}</span></div>
+<div class="rtot"><span>Sub total</span><span>${fmt(c.sub)}</span></div>
+<div class="rs"><span>DEDUCCIONES</span><span>%</span><span>IMPORTE</span></div>
+<div class="rr"><span>Jubilación</span><span>11</span><span>${fmt(c.jub)}</span></div>
+<div class="rr"><span>Ley 19032</span><span>3</span><span>${fmt(c.ley)}</span></div>
+<div class="rr"><span>Obra Social</span><span>3</span><span>${fmt(c.os)}</span></div>
+<div class="rr"><span>Aporte Mutual</span><span>1</span><span>${fmt(c.mutual)}</span></div>
+<div class="rtot"><span>Deducciones</span><span>${fmt(c.ded)}</span></div>
+<div class="rs"><span>CONCEPTOS NO REMUNERATIVOS</span><span></span><span>IMPORTES</span></div>
+<div class="rr" style="height:12px"></div>
+<div class="rr"><span>Vacaciones</span><span></span><span>${fmt(c.vac)}</span></div>
+<div class="rr"><span>SAC/VAC</span><span></span><span>${fmt(c.sacvac)}</span></div>
+<div class="rr"><span>Redondeo</span><span></span><span>$ ,04</span></div>
+<div class="rtot"><span>Total Conceptos no remunerativos</span><span>${fmt(c.nr)}</span></div>
+<div class="rgrand"><span>TOTAL A COBRAR</span><span>${fmt(c.neto)}</span></div>
+<div class="rs"><span>LUGAR Y FECHA DE PAGO</span><span></span><span>FORMA DE PAGO</span></div>
+<div class="rr"><span></span><span></span><span>Efectivo</span></div>
+<div style="margin-top:14px;font-size:9.5pt;display:flex;justify-content:space-between;align-items:flex-end">
+  <div style="line-height:1.8">Art. 12 ley 17250<br>Mes: ${ev.periodo||''} ${new Date().getFullYear()}<br>INTERBANKING<br>Fecha Depósito:</div>
+  <div style="border-top:1px solid #000;min-width:160px;text-align:center;padding-top:4px">FIRMA DEL EMPLEADO</div>
+</div></div>`;
+  });
+
+  html+=`</body></html>`;
+  const win=window.open('','_blank','width=800,height=600');
+  win.document.write(html);
+  win.document.close();
+  win.onload=()=>{win.focus();win.print();win.onafterprint=()=>win.close();};
+
+  if(!blank){
+    setTimeout(()=>{empleados=[];renderEmpleados();renderGen();},1500);
+  }
+}
+
+/* INIT */
+loadEv();
+renderEventos();
+recalc();
+document.getElementById('no-ev-msg').style.display=eventos.length?'none':'block';
+</script>
